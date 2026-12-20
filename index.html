@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+<meta charset="utf-8">
+<title>Dianora Business Sabotay Ti Pike</title>
+<meta name="claude:search" content="Platfòm jesyon pou yon sabotay (gwoup ekonomi), kreyòl ak franse. Manm, depo chak jou ak resi, kalandriye 1 rive 31 sou 12 mwa, kès, rapò ak balans an goud (HTG). Pou administratè a sèlman.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f5f0;--card:#fff;--tx:#1d2330;--mut:#6b7280;--br:#d9d6cc;--pri:#0f6b4f;--prit:#fff;--red:#b42318;--hd:#e7efe9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171c;--card:#1d222a;--tx:#eceef2;--mut:#9aa3b2;--br:#323945;--pri:#3fbf93;--prit:#06231a;--red:#ff8a80;--hd:#243229}}
+:root[data-theme="dark"]{--bg:#14171c;--card:#1d222a;--tx:#eceef2;--mut:#9aa3b2;--br:#323945;--pri:#3fbf93;--prit:#06231a;--red:#ff8a80;--hd:#243229}
+*{box-sizing:border-box}html{height:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding-bottom:84px}
+header{padding:12px 16px;border-bottom:1px solid var(--br);background:var(--card);display:flex;justify-content:space-between;align-items:center;gap:10px}
+header h1{margin:0;font-size:18px}header p{margin:0;color:var(--mut);font-size:13px;font-style:italic}
+main{max-width:1000px;margin:0 auto;padding:14px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--br);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav button{flex:1;border:0;background:none;color:var(--mut);padding:8px 0 7px;font:inherit;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:1px;min-height:56px}
+nav button span{font-size:20px;line-height:1}nav button.on{color:var(--pri);font-weight:700}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.card{background:var(--card);border:1px solid var(--br);border-radius:14px;padding:12px 14px}
+.big{font-size:22px;font-weight:700;color:var(--pri)}.lbl{color:var(--mut);font-size:13px}
+h2{font-size:17px;margin:16px 0 8px}
+label{display:block;font-size:13px;color:var(--mut);margin:9px 0 3px}
+input,select{width:100%;font:inherit;padding:11px;border:1px solid var(--br);border-radius:10px;background:var(--bg);color:var(--tx);min-height:46px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:11px 16px;background:var(--pri);color:var(--prit);min-height:46px;cursor:pointer}
+.btn.sec{background:none;color:var(--pri);border:1px solid var(--pri)}.btn.red{background:var(--red);color:#fff}.sm{padding:6px 10px;min-height:34px;font-size:13px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:130px}
+.seg{display:flex;gap:8px}.seg button{flex:1;padding:11px;border-radius:10px;border:2px solid var(--br);background:var(--bg);color:var(--tx);font:inherit;font-weight:700;min-height:46px}
+.seg button.on{border-color:var(--pri);background:var(--hd);color:var(--pri)}.seg button.on.r{border-color:var(--red);color:var(--red);background:none}
+.wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 7px;border-bottom:1px solid var(--br);text-align:right;white-space:nowrap}th{background:var(--hd);font-size:12px}
+th:first-child,td:first-child,td.l,th.l{text-align:left}tr.tap{cursor:pointer}tr.vd td{text-decoration:line-through;color:var(--mut)}
+.msg{padding:11px;border-radius:10px;margin:8px 0;background:var(--hd)}.msg.err{background:none;border:1px solid var(--red);color:var(--red)}
+.mut{color:var(--mut)}.neg{color:var(--red)}
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:6px}.d{border:1px solid var(--br);border-radius:9px;padding:5px;font-size:12px;min-height:50px}.d b{display:block}.d.y{background:var(--hd);border-color:var(--pri)}.d.m{border-color:var(--red)}
+@media print{nav,header button,.np{display:none!important}body{padding:0}}
+</style>
+</head>
+<body>
+<header><div><h1>Dianora Business Sabotay Ti Pike</h1><p id="slg"></p></div><span><button class="btn sec sm" onclick="setL()" id="lg"></button> <button class="btn sec sm" onclick="SB&&SB.auth.signOut()">⎋</button></span></header>
+<main id="app"></main><nav id="nav"></nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const CFG=(()=>{try{const o=JSON.parse(localStorage.getItem("dnr-cfg")||"null");if(o&&o.url)return o}catch(e){}return{url:"https://hxatjehdagzzaqfbfqtb.supabase.co",key:"sb_publishable_k6-M1zWQYVXZXV4GdVdV5g_Zws2BfJz"}})();
+const D={dash:["Tablo","Tableau"],manm:["Manm","Membres"],depo:["Depo","Dépôt"],kane:["Kanè","Carnet"],kes:["Kès","Caisse"],rapo:["Rapò","Rapports"],par:["Paramèt","Paramètres"],
+slg:["Ekonomize jodi a, prepare demen.","Économisez aujourd’hui, préparez demain."],nm:["Manm enskri","Membres inscrits"],tot:["Total ekonomi","Total épargne"],tj:["Depo jodi a","Dépôts du jour"],tm:["Depo mwa sa a","Dépôts du mois"],
+pd:["Manm ki poko fè depo","Membres sans dépôt"],tr:["Retrè mwa sa a","Retraits du mois"],kj:["Kès jeneral","Caisse générale"],last:["Dènye tranzaksyon","Dernières opérations"],
+add:["Anrejistre manm nan","Enregistrer le membre"],nom:["Non ak siyati","Nom et signature"],kn:["Nimewo manm","Numéro de membre"],tel:["Telefòn","Téléphone"],adr:["Adrès","Adresse"],cin:["CIN / NIF","CIN / NIF"],dat:["Dat","Date"],
+mn:["Minimòm chak jou (HTG)","Minimum par jour (HTG)"],st:["Estati","Statut"],a:["Aktif","Actif"],s:["Sispann","Suspendu"],f:["Fèmen","Fermé"],bal:["Balans","Solde"],mem:["Chwazi yon manm…","Choisir un membre…"],
+dp:["Depo","Dépôt"],rt:["Retrè","Retrait"],am:["Montan (HTG)","Montant (HTG)"],by:["Responsab ki resevwa lajan an","Responsable qui reçoit l’argent"],pay:["Mwayen peman: lajan kach","Mode de paiement : espèces"],
+save:["Anrejistre","Enregistrer"],conf:["Konfime retrè","Confirmer le retrait"],canc:["Anile","Annuler"],hist:["Istorik","Historique"],cal:["Kalandriye","Calendrier"],fix:["Korije","Corriger"],why:["Rezon koreksyon","Motif de la correction"],
+ok:["Konfime","Confirmer"],dd:["Jou depoze","Jours avec dépôt"],dm:["Jou san depo","Jours sans dépôt"],da:["Depo > minimòm","Dépôts > minimum"],ma:["Depo mwa a","Dépôts du mois"],ya:["Depo ane a","Dépôts de l’année"],
+ent:["Antre","Entrées"],sor:["Sòti","Sorties"],sol:["Solde","Solde"],jr:["Jou","Jour"],mo:["Mwa","Mois"],sab:["Tout sabotay la","Tout le sabotay"],csv:["Telechaje Excel (CSV)","Télécharger Excel (CSV)"],
+pdf:["Pou PDF: meni Export → PDF paj la.","Pour le PDF : menu Export → PDF de la page."],yr:["Ane sabotay","Année du sabotay"],resi:["RESI","REÇU"],vd:["anile","annulé"],none:["Pa gen done.","Aucune donnée."],
+ld:["Ap chaje…","Chargement…"],e1:["Chwazi yon manm, yon montan ak yon dat.","Choisissez un membre, un montant et une date."],e2:["Retrè a depase balans lan.","Le retrait dépasse le solde."],
+e3:["Antre non manm nan.","Entrez le nom du membre."],e4:["Nimewo sa a deja egziste.","Ce numéro existe déjà."],ok1:["Anrejistre.","Enregistré."],dl:["Telechaje resi","Télécharger le reçu"],pr:["Pwofil sove.","Paramètres enregistrés."]};
+const MN=[["Janvye","Fevriye","Mas","Avril","Me","Jen","Jiyè","Out","Sèptanm","Oktòb","Novanm","Desanm"],["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"]];
+let L=0;try{L=localStorage.getItem("dnr-l")==="fr"?1:0}catch(e){}
+const t=k=>D[k]?D[k][L]:k;
+let U=false,cfgOk=false,M=[],T=[],C={min:0,year:new Date().getFullYear(),by:""},view="dash",sel="",msg=null,pend=null,tType="d",rp="mo",rD="",rM="",rm="",rcpt=null,vdo=null,kv="h",kmo=new Date().getMonth()+1,ready=false;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>Number(n||0).toLocaleString("fr-FR")+" HTG";
+const pad=(n,l=2)=>String(n).padStart(l,"0");
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())};
+const fd=s=>s?s.split("-").reverse().join("/"):"";
+rD=today();rM=today().slice(0,7);
+const live=()=>T.filter(x=>!x.vd),eff=x=>x.type==="d"?x.amt:-x.amt;
+const bal=id=>live().filter(x=>x.m===id).reduce((a,x)=>a+eff(x),0);
+const mem=id=>M.find(m=>m.id===id);
+const sortT=a=>[...a].sort((x,y)=>(x.date+pad(x.ts,14)).localeCompare(y.date+pad(y.ts,14)));
+const sortM=()=>[...M].sort((a,b)=>String(a.kane).localeCompare(String(b.kane),undefined,{numeric:true}));
+const mo=id=>{const m=mem(id);return m?m.kane+" · "+m.nom:"?"};
+function setL(){L=1-L;try{localStorage.setItem("dnr-l",L?"fr":"kr")}catch(e){}render(true)}
+
+const SB=window.supabase&&CFG.url.startsWith("http")?supabase.createClient(CFG.url,CFG.key):null;
+let me=null,role="",myName="",ch=null;
+const db=true,dl={save:async({filename,data})=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data]));a.download=filename;document.body.appendChild(a);a.click();a.remove()}};
+const newId=()=>crypto.randomUUID().slice(0,12);
+const row=r=>({id:r.id,...r.d});
+async function load(){
+  const [a,b,c]=await Promise.all(["members","tx","cfg"].map(n=>SB.from(n).select("*").limit(5000)));
+  if(a.error||b.error){msg={e:1,t:(a.error||b.error).message};ready=cfgOk=true;render(true);return}
+  M=a.data.map(row);T=b.data.map(row);const f=c.data&&c.data[0];if(f)C={...C,...f.d};ready=cfgOk=true;render();
+}
+async function put(col,o){const {id,...d}=o;const r=await SB.from(col).upsert({id,d});if(r.error){msg={e:1,t:r.error.message};render(true);return false}await load();render(true);return true}
+async function init(){
+  if(!SB){$("#nav").style.display="none";$("#app").innerHTML='<div class="card" style="max-width:440px;margin:24px auto"><b>Premye konfigirasyon</b><p class="lbl">Kole URL pwojè Supabase la ak kle "anon public" la (Project Settings > API). Sa fèt yon sèl fwa sou chak aparèy.</p><label>URL Supabase</label><input id="su" placeholder="https://xxxx.supabase.co" autocapitalize="off"><label>Kle anon public</label><input id="sk" autocapitalize="off"><p><button class="btn" onclick="saveCfg()">Sove</button></p></div>';return}
+  const s=await SB.auth.getSession();await boot(s.data.session);
+  SB.auth.onAuthStateChange((_e,ss)=>{if(((ss&&ss.user.id)||null)!==(me&&me.id))boot(ss)});
+}
+async function boot(ss){
+  me=ss?ss.user:null;ready=cfgOk=false;M=[];T=[];role="";msg=null;
+  if(!me){render(true);return}
+  const p=await SB.from("profiles").select("*").eq("id",me.id).maybeSingle();
+  if(!p.data){msg={e:1,t:"Kont sa a poko gen wòl. Mande administratè a."};ready=cfgOk=true;render(true);return}
+  role=p.data.role;myName=p.data.nom||me.email;
+  if(!ch)ch=SB.channel("live").on("postgres_changes",{event:"*",schema:"public"},()=>{if(me)load()}).subscribe();
+  await load();
+}
+function saveCfg(){try{localStorage.setItem("dnr-cfg",JSON.stringify({url:$("#su").value.trim(),key:$("#sk").value.trim()}))}catch(e){}location.reload()}
+function vLogin(){return `<div class="card" style="max-width:380px;margin:30px auto"><label style="margin-top:0">Email</label><input id="lu" type="email" autocomplete="username"><label>Modpas</label><input id="lp" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"><p><button class="btn" onclick="doLogin()">Konekte</button></p></div>`}
+async function doLogin(){const r=await SB.auth.signInWithPassword({email:$("#lu").value.trim(),password:$("#lp").value});msg=r.error?{e:1,t:r.error.message}:null;render(true)}
+async function imp(el){try{const o=JSON.parse(await el.files[0].text());const up=async(c,a)=>{for(let i=0;i<a.length;i+=200){const r=await SB.from(c).upsert(a.slice(i,i+200).map(({id,...d})=>({id,d})));if(r.error)throw r.error}};await up("members",o.M||[]);await up("tx",o.T||[]);await load();msg={t:"Done enpòte: "+(o.M||[]).length+" manm, "+(o.T||[]).length+" tranzaksyon."}}catch(e){msg={e:1,t:String(e.message||e)}}render(true)}
+
+const TABS=[["dash","📊"],["manm","👥"],["tranz","💵"],["kane","📒"],["kes","🏦"],["rapo","🧾"],["par","⚙️"]];
+const TL={dash:"dash",manm:"manm",tranz:"depo",kane:"kane",kes:"kes",rapo:"rapo",par:"par"};
+function render(f){
+  const a=document.activeElement;if(!f&&a&&/INPUT|SELECT/.test(a.tagName)&&$("#app").contains(a))return;
+  $("#slg").textContent=t("slg");$("#nav").style.display=me?"flex":"none";$("#lg").textContent=L?"Kreyòl":"Français";
+  $("#nav").innerHTML=TABS.filter(x=>role==="admin"||x[0]!=="par").map(x=>`<button class="${view===x[0]?"on":""}" onclick="go('${x[0]}')"><span>${x[1]}</span>${t(TL[x[0]])}</button>`).join("");
+  const m=msg?`<div class="msg ${msg.e?"err":""}">${esc(msg.t)}</div>`:"";
+  $("#app").innerHTML=m+(!me?vLogin():!ready||!cfgOk?`<p class="mut">${t("ld")}</p>`:C.pin&&!U?vLock():({dash:vDash,manm:vManm,tranz:vTranz,kane:vKane,kes:vKes,rapo:vRapo,par:vPar})[view]());
+}
+function go(v){view=v;pend=null;msg=null;rcpt=null;vdo=null;render(true);scrollTo(0,0)}
+function pick(id){sel=id;view="kane";msg=null;render(true)}
+const tbl=(h,r,fn)=>`<div class="card wrap"><table><tr>${h.map((x,i)=>`<th${i<2?' class="l"':""}>${esc(x)}</th>`).join("")}</tr>${r.map(x=>fn?fn(x):`<tr>${x.map((c,i)=>`<td${i<2?' class="l"':""}>${esc(c)}</td>`).join("")}</tr>`).join("")||`<tr><td class="mut" colspan="${h.length}">${t("none")}</td></tr>`}</table></div>`;
+const opts=()=>sortM().map(m=>`<option value="${m.id}" ${m.id===sel?"selected":""}>${esc(m.kane)} · ${esc(m.nom)}</option>`).join("");
+
+function vDash(){
+  const td=today(),mm=td.slice(0,7),l=live(),sum=f=>l.filter(f).reduce((a,x)=>a+x.amt,0);
+  const act=M.filter(m=>(m.st||"a")==="a"),paid=new Set(l.filter(x=>x.type==="d"&&x.date===td).map(x=>x.m)),np=act.filter(m=>!paid.has(m.id));
+  const lastT=sortT(T).slice(-8).reverse();
+  return `<div class="grid"><div class="card"><div class="lbl">${t("nm")}</div><div class="big">${M.length}</div></div>
+  <div class="card"><div class="lbl">${t("tot")}</div><div class="big">${fmt(M.reduce((a,m)=>a+bal(m.id),0))}</div></div>
+  <div class="card"><div class="lbl">${t("tj")}</div><div class="big">${fmt(sum(x=>x.type==="d"&&x.date===td))}</div></div>
+  <div class="card"><div class="lbl">${t("tm")}</div><div class="big">${fmt(sum(x=>x.type==="d"&&x.date.startsWith(mm)))}</div></div>
+  <div class="card"><div class="lbl">${t("tr")}</div><div class="big neg">${fmt(sum(x=>x.type==="r"&&x.date.startsWith(mm)))}</div></div>
+  <div class="card"><div class="lbl">${t("pd")}</div><div class="big">${np.length}</div><div class="lbl">${esc(np.slice(0,6).map(m=>m.nom).join(", "))}</div></div></div>
+  <h2>${t("last")}</h2>${tbl(["Ref",t("dat"),t("manm"),t("dp"),t("rt")],lastT,x=>`<tr class="${x.vd?"vd":""}"><td>${esc(x.ref)}<div class="lbl">${esc(x.u||"")}</div></td><td class="l">${fd(x.date)} ${esc(x.time||"")}</td><td>${esc(mo(x.m))}</td><td>${x.type==="d"?fmt(x.amt):""}</td><td class="neg">${x.type==="r"?fmt(x.amt):""}</td></tr>`)}`;
+}
+
+function vManm(){
+  const n=pad(Math.max(0,...M.map(m=>parseInt(m.kane)||0))+1,3);
+  return `<h2 style="margin-top:0">${t("add")}</h2><div class="card"><div class="row"><div><label>${t("nom")}</label><input id="f_nom"></div><div><label>${t("kn")}</label><input id="f_kane" value="${n}"></div></div>
+  <div class="row"><div><label>${t("tel")}</label><input id="f_tel" type="tel"></div><div><label>${t("cin")}</label><input id="f_cin"></div></div>
+  <div class="row"><div><label>${t("adr")}</label><input id="f_adr"></div><div><label>${t("dat")}</label><input id="f_dat" type="date" value="${today()}"></div></div>
+  <div class="row"><div><label>${t("mn")}</label><input id="f_min" type="number" min="0" value="${C.min||0}"></div><div><label>${t("st")}</label><select id="f_st"><option value="a">${t("a")}</option><option value="s">${t("s")}</option><option value="f">${t("f")}</option></select></div></div>
+  <label>${t("ph")}</label><input id="f_ph" type="file" accept="image/*"><p><button class="btn" onclick="addM()">${t("add")}</button></p></div>
+  <h2>${t("manm")} (${M.length})</h2>${tbl([t("kn"),t("nom"),t("tel"),t("st"),t("bal")],sortM(),m=>`<tr class="tap" onclick="pick('${m.id}')"><td>${esc(m.kane)}</td><td class="l">${esc(m.nom)}</td><td>${esc(m.tel)}</td><td>${t(m.st||"a")}</td><td>${fmt(bal(m.id))}</td></tr>`)}`;
+}
+async function addM(){
+  const g=i=>$("#f_"+i).value.trim();
+  if(!g("nom")){msg={e:1,t:t("e3")};return render(true)}
+  if(M.some(m=>m.kane===g("kane"))){msg={e:1,t:t("e4")};return render(true)}
+  await put("members",{id:newId(),nom:g("nom"),kane:g("kane"),tel:g("tel"),cin:g("cin"),adr:g("adr"),date:g("dat"),min:Number(g("min"))||0,st:g("st"),ph:await photo(),ts:Date.now()});
+  msg={t:t("ok1")};render(true);
+}
+
+function vTranz(){
+  const b=sel&&mem(sel)?bal(sel):null;
+  const rc=rcpt?`<div class="card" style="border-color:var(--pri);margin-bottom:10px"><b>${t("resi")} ${esc(rcpt.ref)}</b><div>${fd(rcpt.date)} ${esc(rcpt.time)}</div><div>${esc(mo(rcpt.m))}</div><div>${rcpt.type==="d"?t("dp"):t("rt")}: <b>${fmt(rcpt.amt)}</b></div><div>${t("bal")}: <b>${fmt(rcpt.nb)}</b></div><div class="lbl">${esc(rcpt.by||"")} · ${t("pay")}</div>${dl?`<p><button class="btn sec sm" onclick="dlR()">${t("dl")}</button></p>`:""}</div>`:"";
+  return `${rc}<div class="card"><label style="margin-top:0">${t("manm")}</label><select id="t_m" onchange="sel=this.value;render(true)"><option value="">${t("mem")}</option>${opts()}</select>
+  ${b!==null?`<p class="lbl">${t("bal")}: <b>${fmt(b)}</b></p>`:""}
+  <div class="seg" style="margin-top:8px"><button class="${tType==="d"?"on":""}" onclick="tType='d';pend=null;render(true)">＋ ${t("dp")}</button>${role==="admin"?`<button class="r ${tType==="r"?"on r":""}" onclick="tType='r';pend=null;render(true)">－ ${t("rt")}</button>`:""}</div>
+  <div class="row"><div><label>${t("am")}</label><input id="t_amt" type="number" inputmode="numeric" min="1"></div><div><label>${t("dat")}</label><input id="t_dat" type="date" value="${today()}"></div></div>
+  <label>${t("by")}</label><input id="t_by" value="${esc(C.by||"")}"><p class="lbl">${t("pay")}</p>
+  <p><button class="btn ${pend?"red":""}" onclick="addT()">${pend?t("conf")+" "+fmt(pend.amt):t("save")}</button>${pend?` <button class="btn sec" onclick="pend=null;render(true)">${t("canc")}</button>`:""}</p></div>`;
+}
+async function addT(){if(role!=="admin")tType="d";
+  const id=$("#t_m").value,amt=Math.round(Number($("#t_amt").value)),date=$("#t_dat").value,by=$("#t_by").value.trim();
+  if(!id||!(amt>0)||!date){msg={e:1,t:t("e1")};pend=null;return render(true)}
+  sel=id;
+  if(tType==="r"){if(amt>bal(id)){msg={e:1,t:t("e2")+" ("+fmt(bal(id))+")"};pend=null;return render(true)}
+    if(!pend||pend.amt!==amt||pend.id!==id){pend={amt,id};msg=null;return render(true)}}
+  pend=null;msg=null;
+  const pre=bal(id),n=new Date(),x={id:newId(),m:id,type:tType,amt,date,time:pad(n.getHours())+":"+pad(n.getMinutes()),by,u:myName,ref:"REF-"+today().replace(/-/g,"")+"-"+Math.random().toString(36).slice(2,6).toUpperCase(),ts:Date.now()};
+  await put("tx",x);
+  if(role==="admin"&&by&&by!==C.by){C={...C,by};await put("cfg",{...C,id:"main"})}
+  rcpt={...x,nb:pre+eff(x)};
+  render(true);
+}
+async function dlR(){const r=rcpt;try{await dl.save({filename:r.ref+".txt",data:["DIANORA BUSINESS SABOTAY TI PIKE","RESI / REÇU "+r.ref,r.date+" "+r.time,mo(r.m),(r.type==="d"?"Depo/Dépôt: ":"Retrè/Retrait: ")+fmt(r.amt),"Balans/Solde: "+fmt(r.nb),"Responsab/Responsable: "+(r.by||"")].join("\n")})}catch(e){}}
+
+function dayMap(id,y,mm){const o={};live().filter(x=>x.m===id&&x.type==="d"&&x.date.startsWith(y+"-"+pad(mm))).forEach(x=>{const d=+x.date.slice(8);o[d]=(o[d]||0)+x.amt});return o}
+function vKane(){
+  const m=sel&&mem(sel);let body="";
+  if(m){
+    const sw=`<div class="seg np" style="margin:10px 0"><button class="${kv==="h"?"on":""}" onclick="kv='h';render(true)">${t("hist")}</button><button class="${kv==="c"?"on":""}" onclick="kv='c';render(true)">${t("cal")}</button></div>`;
+    const head=`<div class="card">${m.ph?`<img src="${esc(m.ph)}" alt="" style="width:72px;height:72px;object-fit:cover;border-radius:12px;float:right">`:""}<b>${esc(m.nom)}</b> <span class="lbl">${esc(m.kane)} · ${esc(m.tel)||"—"} · ${t(m.st||"a")}</span><div class="big">${fmt(bal(m.id))}</div></div>`;
+    if(kv==="h"){
+      let run=0;const rows=sortT(T.filter(x=>x.m===m.id)).map((x,i)=>{if(!x.vd)run+=eff(x);return{x,i:i+1,run}});
+      const fx=vdo?`<div class="msg err">${t("why")}: <input id="vw" placeholder="${t("why")}"> <button class="btn red sm" onclick="doVd()">${t("ok")}</button> <button class="btn sec sm" onclick="vdo=null;render(true)">${t("canc")}</button></div>`:"";
+      body=head+sw+fx+tbl(["No","Ref",t("dp"),t("rt"),t("bal"),""],rows,r=>`<tr class="${r.x.vd?"vd":""}"><td>${r.i}</td><td class="l">${esc(r.x.ref)} ${fd(r.x.date)}<div class="lbl">${esc(r.x.u||"")}</div></td><td>${r.x.type==="d"?fmt(r.x.amt):""}</td><td class="neg">${r.x.type==="r"?fmt(r.x.amt):""}</td><td>${r.x.vd?t("vd")+": "+esc(r.x.vd.why):fmt(r.run)}</td><td>${r.x.vd||role!=="admin"?"":`<button class="btn sec sm np" onclick="vdo='${r.x.id}';render(true)">${t("fix")}</button>`}</td></tr>`);
+    }else{
+      const y=C.year,dm=dayMap(m.id,y,kmo),dim=new Date(y,kmo,0).getDate(),n=new Date(),min=m.min||C.min||0;
+      const el=y<n.getFullYear()||(y===n.getFullYear()&&kmo<n.getMonth()+1)?dim:(y===n.getFullYear()&&kmo===n.getMonth()+1?n.getDate():0);
+      const dd=Object.keys(dm).length,ab=Object.values(dm).filter(v=>min>0&&v>min).length,ty=Object.keys(dayMap(m.id,y,1)).length>=0?[1,2,3,4,5,6,7,8,9,10,11,12].reduce((a,k)=>a+Object.values(dayMap(m.id,y,k)).reduce((p,q)=>p+q,0),0):0;
+      body=head+sw+`<label>${t("mo")} · ${y}</label><select onchange="kmo=+this.value;render(true)">${MN[L].map((n2,i)=>`<option value="${i+1}" ${kmo===i+1?"selected":""}>${n2}</option>`).join("")}</select>
+      <div class="grid" style="margin:10px 0"><div class="card"><div class="lbl">${t("ma")}</div><b>${fmt(Object.values(dm).reduce((a,v)=>a+v,0))}</b></div><div class="card"><div class="lbl">${t("ya")}</div><b>${fmt(ty)}</b></div><div class="card"><div class="lbl">${t("dd")}</div><b>${dd}</b></div><div class="card"><div class="lbl">${t("dm")}</div><b>${Math.max(0,el-dd)}</b></div><div class="card"><div class="lbl">${t("da")}</div><b>${ab}</b></div></div>
+      <div class="cal">${Array.from({length:dim},(_,i)=>{const d=i+1,v=dm[d];return `<div class="d ${v?"y":d<=el?"m":""}"><b>${d}</b>${v?fmt(v).replace(" HTG",""):""}</div>`}).join("")}</div>`;
+    }
+  }
+  return `<label style="margin-top:0">${t("manm")}</label><select onchange="sel=this.value;msg=null;vdo=null;render(true)"><option value="">${t("mem")}</option>${opts()}</select>${body}`;
+}
+async function doVd(){
+  const w=$("#vw").value.trim(),x=T.find(z=>z.id===vdo);if(!x||!w)return;
+  const {id,...r}=x;await put("tx",{id,...r,vd:{ref:"COR-"+pad(T.filter(z=>z.vd).length+1,4),why:w,ts:Date.now()}});vdo=null;msg={t:t("ok1")};render(true);
+}
+
+function vKes(){
+  const l=live(),mm=rM,inn=l.filter(x=>x.type==="d").reduce((a,x)=>a+x.amt,0),out=l.filter(x=>x.type==="r").reduce((a,x)=>a+x.amt,0);
+  let run=l.filter(x=>x.date<mm+"-01").reduce((a,x)=>a+eff(x),0);const days={};
+  l.filter(x=>x.date.startsWith(mm)).forEach(x=>{(days[x.date]=days[x.date]||[0,0])[x.type==="d"?0:1]+=x.amt});
+  const rows=Object.keys(days).sort().map(d=>{run+=days[d][0]-days[d][1];return[fd(d),fmt(days[d][0]),fmt(days[d][1]),fmt(run)]});
+  return `<div class="grid"><div class="card"><div class="lbl">${t("ent")}</div><div class="big">${fmt(inn)}</div></div><div class="card"><div class="lbl">${t("sor")}</div><div class="big neg">${fmt(out)}</div></div><div class="card"><div class="lbl">${t("kj")}</div><div class="big">${fmt(inn-out)}</div></div></div>
+  <label>${t("mo")}</label><input type="month" value="${rM}" onchange="rM=this.value||rM;render(true)"><h2>${t("kes")}</h2>${tbl([t("jr"),t("ent"),t("sor"),t("sol")],rows)}`;
+}
+
+function rep(){
+  const l=live(),X=a=>sortT(a).map(x=>[x.ref+(x.u?" ("+x.u+")":""),fd(x.date)+" "+(x.time||""),mo(x.m),x.type==="d"?x.amt:"",x.type==="r"?x.amt:"",x.by||""]),H=["Ref",t("dat"),t("manm"),t("dp"),t("rt"),t("by")];
+  if(rp==="jr")return{h:H,r:X(l.filter(x=>x.date===rD))};
+  if(rp==="mo")return{h:H,r:X(l.filter(x=>x.date.startsWith(rM)))};
+  if(rp==="mm")return{h:H,r:X(l.filter(x=>x.m===rm))};
+  return{h:[t("kn"),t("manm"),t("dp"),t("rt"),t("bal")],r:sortM().map(m=>[m.kane,m.nom,l.filter(x=>x.m===m.id&&x.type==="d").reduce((a,x)=>a+x.amt,0),l.filter(x=>x.m===m.id&&x.type==="r").reduce((a,x)=>a+x.amt,0),bal(m.id)])};
+}
+function vRapo(){
+  const r=rep(),inp={jr:`<input type="date" value="${rD}" onchange="rD=this.value;render(true)">`,mo:`<input type="month" value="${rM}" onchange="rM=this.value||rM;render(true)">`,mm:`<select onchange="rm=this.value;render(true)"><option value="">${t("mem")}</option>${sortM().map(m=>`<option value="${m.id}" ${rm===m.id?"selected":""}>${esc(m.kane)} · ${esc(m.nom)}</option>`).join("")}</select>`,sb:""}[rp];
+  return `<div class="row np"><select onchange="rp=this.value;render(true)">${[["jr",t("jr")],["mo",t("mo")],["mm",t("manm")],["sb",t("sab")]].map(x=>`<option value="${x[0]}" ${rp===x[0]?"selected":""}>${x[1]}</option>`).join("")}</select><div>${inp}</div>${dl?`<div><button class="btn sec" onclick="csv()">${t("csv")}</button></div>`:""}</div>
+  <p class="lbl np">${t("pdf")}</p>${tbl(r.h,r.r.map(x=>x.map(c=>typeof c==="number"?fmt(c):c)))}`;
+}
+async function csv(){const r=rep(),q=v=>'"'+String(v).replace(/"/g,'""')+'"';try{await dl.save({filename:"rapo-"+rp+".csv",data:"\ufeff"+[r.h,...r.r].map(x=>x.map(q).join(",")).join("\n")})}catch(e){}}
+
+function vPar(){
+  return `<div class="card"><label style="margin-top:0">${t("yr")}</label><input id="p_y" type="number" value="${C.year}"><label>${t("mn")}</label><input id="p_m" type="number" min="0" value="${C.min||0}"><label>${t("by")}</label><input id="p_b" value="${esc(C.by||"")}"><p><button class="btn" onclick="savP()">${t("save")}</button></p></div>${role==="admin"?`<h2>Enpòte done (JSON)</h2><div class="card"><input type="file" accept=".json" onchange="imp(this)"></div>`:""}<h2>${t("reg")}</h2><div class="card"><ol>${RU[L].map(x=>"<li>"+x+"</li>").join("")}</ol></div>`;
+}
+async function savP(){const pn="";C={...C,year:+$("#p_y").value||C.year,min:+$("#p_m").value||0,by:$("#p_b").value.trim()};if(pn){C.pin=await hsh(pn);U=true}await put("cfg",{...C,id:"main"});msg={t:t("pr")};render(true)}
+Object.assign(D,{pin:["Nouvo modpas (PIN)","Nouveau code PIN"],reg:["Règleman entèn","Règlement interne"],lk:["Antre modpas la","Entrez le code PIN"],bad:["Modpas pa kòrèk.","Code incorrect."],ph:["Foto","Photo"]});
+const RU=[["Chak patisipan dwe konsève kanè li an sekirite epi prezante li pou chak tranzaksyon.","Chak depo dwe fèt an goud ayisyen (HTG).","Montan minimòm depo a fikse selon kondisyon administrasyon an.","Tout depo dwe anrejistre epi konfime nan kanè patisipan an.","Patisipan an dwe verifye chak tranzaksyon epi siyale nenpòt erè imedyatman.","Pa gen okenn retrè san verifikasyon balans lan ak otorizasyon administrasyon an.","Nenpòt pèt oswa domaj kanè dwe deklare san pèdi tan. Patisipan ap peye pou ba li yon lòt kanè.","Pa gen okenn lòt moun ki gen dwa fè chanjman nan kanè a san otorizasyon administrasyon an.","Chak patisipan dwe respekte kondisyon ak peryòd ekonomi li te dakò avèk administrasyon an.","Nenpòt plent oswa kontestasyon dwe adrese dirèkteman ak administrasyon Sabotay Ti Pike."],
+["Chaque participant doit conserver son carnet en sécurité et le présenter à chaque transaction.","Chaque dépôt doit être fait en gourdes haïtiennes (HTG).","Le montant minimum du dépôt est fixé selon les conditions de l’administration.","Tout dépôt doit être enregistré et confirmé dans le carnet du participant.","Le participant doit vérifier chaque transaction et signaler immédiatement toute erreur.","Aucun retrait sans vérification du solde et autorisation de l’administration.","Toute perte ou tout dommage du carnet doit être déclaré sans délai. Le participant paiera pour en obtenir un autre.","Personne d’autre n’a le droit de modifier le carnet sans l’autorisation de l’administration.","Chaque participant doit respecter les conditions et la période d’épargne convenues avec l’administration.","Toute plainte ou contestation doit être adressée directement à l’administration du Sabotay Ti Pike."]];
+async function hsh(p){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("dnr:"+p));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("")}
+function vLock(){return `<div class="card" style="max-width:360px;margin:40px auto"><label style="margin-top:0">${t("lk")}</label><input id="pin" type="password" inputmode="numeric" onkeydown="if(event.key==='Enter')unlock()"><p><button class="btn" onclick="unlock()">${t("ok")}</button></p></div>`}
+async function unlock(){if(await hsh($("#pin").value.trim())===C.pin){U=true;msg=null}else msg={e:1,t:t("bad")};render(true)}
+async function photo(){try{const f=$("#f_ph").files[0];if(!f)return "";const im=await createImageBitmap(f),k=160/Math.max(im.width,im.height,160),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);return c.toDataURL("image/jpeg",.7)}catch(e){return ""}}
+init();
+</script>
+</body>
+</html>
