@@ -42,6 +42,7 @@ th:first-child,td:first-child,td.l,th.l{text-align:left}tr.tap{cursor:pointer}tr
 <main id="app"></main><nav id="nav"></nav>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
+let rec=/type=recovery/.test(location.hash);
 const CFG=(()=>{try{const o=JSON.parse(localStorage.getItem("dnr-cfg")||"null");if(o&&o.url)return o}catch(e){}return{url:"https://hxatjehdagzzaqfbfqtb.supabase.co",key:"sb_publishable_k6-M1zWQYVXZXV4GdVdV5g_Zws2BfJz"}})();
 const D={dash:["Tablo","Tableau"],manm:["Manm","Membres"],depo:["Depo","Dépôt"],kane:["Kanè","Carnet"],kes:["Kès","Caisse"],rapo:["Rapò","Rapports"],par:["Paramèt","Paramètres"],
 slg:["Ekonomize jodi a, prepare demen.","Économisez aujourd’hui, préparez demain."],nm:["Manm enskri","Membres inscrits"],tot:["Total ekonomi","Total épargne"],tj:["Depo jodi a","Dépôts du jour"],tm:["Depo mwa sa a","Dépôts du mois"],
@@ -100,7 +101,16 @@ async function boot(ss){
   await load();
 }
 function saveCfg(){try{localStorage.setItem("dnr-cfg",JSON.stringify({url:$("#su").value.trim(),key:$("#sk").value.trim()}))}catch(e){}location.reload()}
-function vLogin(){return `<div class="card" style="max-width:380px;margin:30px auto"><label style="margin-top:0">Email</label><input id="lu" type="email" autocomplete="username"><label>Modpas</label><input id="lp" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"><p><button class="btn" onclick="doLogin()">Konekte</button></p></div>`}
+async function forgot(){const e=$("#lu").value.trim();if(!e){msg={e:1,t:"Antre email ou anvan, epi tape \"Modpas bliye?\" ankò."};return render(true)}
+  const r=await SB.auth.resetPasswordForEmail(e,{redirectTo:location.origin+location.pathname});
+  msg=r.error?{e:1,t:r.error.message}:{t:"Si email la egziste, ou resevwa yon lyen pou chanje modpas la. Gade nan spam tou."};render(true)}
+function vReset(){return `<div class="card" style="max-width:380px;margin:30px auto"><b>Nouvo modpas</b><label>Nouvo modpas (omwen 8 karaktè)</label><input id="n1" type="password" autocomplete="new-password"><label>Repete modpas la</label><input id="n2" type="password" autocomplete="new-password"><p><button class="btn" onclick="saveNew()">Sove</button></p></div>`}
+async function saveNew(){const a=$("#n1").value,b=$("#n2").value;
+  if(a.length<8||a!==b){msg={e:1,t:"Modpas yo dwe menm epi gen omwen 8 karaktè."};return render(true)}
+  const r=await SB.auth.updateUser({password:a});
+  if(r.error){msg={e:1,t:r.error.message};return render(true)}
+  rec=false;try{history.replaceState(null,"",location.pathname)}catch(e){}msg={t:"Modpas la chanje."};if(!me){render(true)}else{await boot((await SB.auth.getSession()).data.session)}}
+function vLogin(){return `<div class="card" style="max-width:380px;margin:30px auto"><label style="margin-top:0">Email</label><input id="lu" type="email" autocomplete="username"><label>Modpas</label><input id="lp" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"><p><button class="btn" onclick="doLogin()">Konekte</button></p><p><a href="#" onclick="forgot();return false" style="color:var(--pri)">Modpas bliye?</a></p></div>`}
 async function doLogin(){const r=await SB.auth.signInWithPassword({email:$("#lu").value.trim(),password:$("#lp").value});msg=r.error?{e:1,t:r.error.message}:null;render(true)}
 async function imp(el){try{const o=JSON.parse(await el.files[0].text());const up=async(c,a)=>{for(let i=0;i<a.length;i+=200){const r=await SB.from(c).upsert(a.slice(i,i+200).map(({id,...d})=>({id,d})));if(r.error)throw r.error}};await up("members",o.M||[]);await up("tx",o.T||[]);await load();msg={t:"Done enpòte: "+(o.M||[]).length+" manm, "+(o.T||[]).length+" tranzaksyon."}}catch(e){msg={e:1,t:String(e.message||e)}}render(true)}
 
@@ -108,10 +118,10 @@ const TABS=[["dash","📊"],["manm","👥"],["tranz","💵"],["kane","📒"],["k
 const TL={dash:"dash",manm:"manm",tranz:"depo",kane:"kane",kes:"kes",rapo:"rapo",par:"par"};
 function render(f){
   const a=document.activeElement;if(!f&&a&&/INPUT|SELECT/.test(a.tagName)&&$("#app").contains(a))return;
-  $("#slg").textContent=t("slg");$("#nav").style.display=me?"flex":"none";$("#lg").textContent=L?"Kreyòl":"Français";
+  $("#slg").textContent=t("slg");$("#nav").style.display=me&&!rec?"flex":"none";$("#lg").textContent=L?"Kreyòl":"Français";
   $("#nav").innerHTML=TABS.filter(x=>role==="admin"||x[0]!=="par").map(x=>`<button class="${view===x[0]?"on":""}" onclick="go('${x[0]}')"><span>${x[1]}</span>${t(TL[x[0]])}</button>`).join("");
   const m=msg?`<div class="msg ${msg.e?"err":""}">${esc(msg.t)}</div>`:"";
-  $("#app").innerHTML=m+(!me?vLogin():!ready||!cfgOk?`<p class="mut">${t("ld")}</p>`:C.pin&&!U?vLock():({dash:vDash,manm:vManm,tranz:vTranz,kane:vKane,kes:vKes,rapo:vRapo,par:vPar})[view]());
+  $("#app").innerHTML=m+(rec?vReset():!me?vLogin():!ready||!cfgOk?`<p class="mut">${t("ld")}</p>`:C.pin&&!U?vLock():({dash:vDash,manm:vManm,tranz:vTranz,kane:vKane,kes:vKes,rapo:vRapo,par:vPar})[view]());
 }
 function go(v){view=v;pend=null;msg=null;rcpt=null;vdo=null;render(true);scrollTo(0,0)}
 function pick(id){sel=id;view="kane";msg=null;render(true)}
